@@ -22,7 +22,7 @@ Don't interrupt this process when this terminal session ends. ([Learn more about
 
 	java -jar VoyantServer.jar
 	
-Run Java on a Java Archive file, specifically the VoyantServer JAR. ([Learn more about JAR files](https://en.wikipedia.org/wiki/JAR_(file_format\)))
+Run Java on a Java Archive file, specifically the VoyantServer JAR. ([Learn more about JAR files](https://en.wikipedia.org/wiki/JAR_(file_format)))
 
 	--headless=true
 	
