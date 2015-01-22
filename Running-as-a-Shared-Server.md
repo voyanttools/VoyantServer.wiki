@@ -57,4 +57,14 @@ In that file, save the following text, replacing `/path/to` with your actual pat
 	cd /path/to/voyant
 	nohup java -jar VoyantServer.jar --headless=true &
 
-Then, using `sudo crontab -e`, add `@reboot /path/to/voyant.sh` and save.
+Then, using
+
+	sudo crontab -e
+
+add
+
+	@reboot /path/to/voyant.sh
+
+to the file and save.
+
+Naturally, you should test reboot to be sure it works for your environment.
