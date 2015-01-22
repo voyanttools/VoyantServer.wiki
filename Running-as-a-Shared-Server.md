@@ -40,3 +40,21 @@ After running Voyant Server for a while (which length of time depends greatly on
 
 
 ## Starting VoyantServer Automatically
+
+If you want to start Voyant Server automatically (at server boot or keyed to something else), you will need to tie the startup instructions above into your operating system's startup items.
+
+
+### CentOS
+
+#### The Easy Way
+
+_The usual caveats (such as "the below works for me but might not for you") apply here._
+
+Create a file named `voyant.sh`,and set the permissions to 755. The location should be 1) where you'll remember the file and 2) where the root user can access it. The second requirement may seem unnecessary to articulate, but we don't know what changes you've made to your system or what restrictions your host has put on.
+
+In that file, save the following text, replacing `/path/to` with your actual path to Voyant Server.
+
+	cd /path/to/voyant
+	nohup java -jar VoyantServer.jar --headless=true &
+
+Then, using `sudo crontab -e`, add `@reboot /path/to/voyant.sh` and save.
