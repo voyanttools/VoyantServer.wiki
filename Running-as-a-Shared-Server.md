@@ -65,6 +65,6 @@ add
 
 	@reboot /path/to/voyant.sh
 
-to the file and save.
+to your cron jobs and save.
 
 Naturally, you should test reboot to be sure it works for your environment.
