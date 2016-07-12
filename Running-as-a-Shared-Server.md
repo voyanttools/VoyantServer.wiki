@@ -16,7 +16,7 @@ VoyantServer has relatively minimal needs, but it requires at least Java 8 and w
 
     sudo apt-get install unzip
 
-4) download and unzip the latest release (or other, the file and directory names may be different)
+4) download and unzip the [latest release](https://github.com/sgsinclair/VoyantServer/releases/latest) (or other, the file and directory names may be different)
 
     curl -OL https://github.com/sgsinclair/VoyantServer/releases/download/2.1/VoyantServer2_1.zip
     unzip VoyantServer2_1.zip
