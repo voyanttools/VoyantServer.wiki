@@ -1,5 +1,43 @@
 Although Voyant Tools is available as a web application that can be deployed in an existing container (like Tomcat or Jetty), VoyantServer makes it convenient to run Voyant Tools independently.
 
+## Preparing the Server
+
+VoyantServer has relatively minimal needs, but it requires at least Java 8 and we recommend at least 2GB of RAM. In Ubuntu 16+ Java 8 should already be the default, but here are some instructions for Ubuntu 14 or 15 (and of course this might serve for different distributions with slight modifications).
+
+1) create a new server instance if you don't have one already
+
+2) install Java 8 (if needed)
+
+  sudo add-apt-repository ppa:webupd8team/java -y
+  sudo apt-get update
+  sudo apt-get install oracle-java8-installer
+
+3) install unzip (if needed)
+
+  sudo apt-get install unzip
+
+4) download and unzip the latest release (or other, the file and directory names may be different)
+
+  curl -OL https://github.com/sgsinclair/VoyantServer/releases/download/2.1/VoyantServer2_1.zip
+  unzip VoyantServer2_1.zip
+  cd VoyantServer2_1
+
+5) tweak the server settings
+
+  nano server-settings.txt
+
+* for simplicity change the port from 8888 to 80 (if desired)
+* change the amount memory in MB (at least 1024, ideally 4096 or more, depending on available RAM)
+
+6) launch the server
+
+   sudo java -jar VoyantServer.jar --headless=true &
+
+We launch this using sudo (because it's using the restricted port 80) and we detach the process from the current console.
+
+More details below.
+  
+
 ## Starting VoyantServer from the UI Console
 
 ## Starting VoyantServer from the command line
