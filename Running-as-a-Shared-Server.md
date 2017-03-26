@@ -18,6 +18,8 @@ For Ubuntu 16+ you should already have Java 8, you can confirm this:
 
 To install Java 8+ for Ubuntu 15+, this should suffice:
 
+    sudo apt-get install openjdk-8-jre-headless
+
 For Ubuntu 14, you may need to do this:
 
     sudo add-apt-repository ppa:webupd8team/java -y
