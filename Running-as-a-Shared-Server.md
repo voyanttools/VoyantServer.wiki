@@ -4,9 +4,21 @@ Although Voyant Tools is available as a web application that can be deployed in 
 
 VoyantServer has relatively minimal needs, but it requires at least Java 8 and we recommend at least 2GB of RAM. In Ubuntu 16+ Java 8 should already be the default, but here are some instructions for Ubuntu 14 or 15 (and of course this might serve for different distributions with slight modifications).
 
-1) create a new server instance if you don't have one already
+1) create a new server instance if you don't have one already and make sure it's up-to-date:
+
+    sudo apt-get update
+    sudo apt-get upgrade
+    sudo apt-get dist-upgrade
 
 2) install Java 8 (if needed)
+
+For Ubuntu 16+ you should already have Java 8, you can confirm this:
+
+    java -version
+
+To install Java 8+ for Ubuntu 15+, this should suffice:
+
+For Ubuntu 14, you may need to do this:
 
     sudo add-apt-repository ppa:webupd8team/java -y
     sudo apt-get update
@@ -17,6 +29,8 @@ VoyantServer has relatively minimal needs, but it requires at least Java 8 and w
     sudo apt-get install unzip
 
 4) download and unzip the [latest release](https://github.com/sgsinclair/VoyantServer/releases/latest) (or other, the file and directory names may be different)
+
+**Note the zip file below is for an older release, be sure to copy the URL from the [latest release](https://github.com/sgsinclair/VoyantServer/releases/latest)!**
 
     curl -OL https://github.com/sgsinclair/VoyantServer/releases/download/2.1/VoyantServer2_1.zip
     unzip VoyantServer2_1.zip
@@ -37,7 +51,6 @@ We launch this using sudo (because it's using the restricted port 80) and we det
 
 More details below.
   
-
 ## Starting VoyantServer from the UI Console
 
 ## Starting VoyantServer from the command line
@@ -80,7 +93,6 @@ After running Voyant Server for a while (which length of time depends greatly on
 ## Starting VoyantServer Automatically
 
 If you want to start Voyant Server automatically (at server boot or keyed to something else), you will need to tie the startup instructions above into your operating system's startup items.
-
 
 ### CentOS
 
