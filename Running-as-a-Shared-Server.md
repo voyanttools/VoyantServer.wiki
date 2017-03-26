@@ -4,11 +4,13 @@ Although Voyant Tools is available as a web application that can be deployed in 
 
 VoyantServer has relatively minimal needs, but it requires at least Java 8 and we recommend at least 2GB of RAM. In Ubuntu 16+ Java 8 should already be the default, but here are some instructions for Ubuntu 14 or 15 (and of course this might serve for different distributions with slight modifications).
 
-1) create a new server instance if you don't have one already and make sure it's up-to-date:
+1) create a new server instance
+
+If you don't have one already and make sure it's up-to-date:
 
     sudo apt-get update
     sudo apt-get upgrade
-    sudo apt-get dist-upgrade
+    sudo apt-get dist-upgrade`
 
 2) install Java 8 (if needed)
 
@@ -26,7 +28,9 @@ For Ubuntu 14, you may need to do this:
     sudo apt-get update
     sudo apt-get install oracle-java8-installer
 
-3) install unzip (if needed)
+3) install unzip
+
+(If needed.)
 
     sudo apt-get install unzip
 
