@@ -102,6 +102,8 @@ That's it! If you want to test if it worked, just stop your server
 
 And wait a minute to see if it restarted (you can try the web browser or look in /home/ubuntu/restarts.txt).
 
+This technique has the added bonus of restarting VoyantServer automatically if your server ever needs to reboot.
+
 ## Starting VoyantServer from the UI Console
 
 ## Starting VoyantServer from the command line
