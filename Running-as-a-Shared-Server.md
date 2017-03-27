@@ -64,7 +64,8 @@ VoyantServer is fairly robust but it can crack under pressure, especially with m
 We will create a script called `checkHealth.sh` in our home directory (`/home/ubuntu`), the location doesn't matter, but we'll need the exact directory name later when we add a cron job. Note that there are a few assumptions about server port (80), corpus available (austen), location of the VoyantServer (/home/ubuntu/VoyantServer2_2), etc.
 
     #!/bin/sh
-    # we will make a call to the local server (assuming port 80 and the built-in austen corpus)
+    # we will make a simple call to the local server and give it up to one second to respond
+    # (assuming port 80 and the built-in austen corpus)
     HTTP_STATUS=$(curl -m 1 -s -o /dev/null -w "%{http_code}" "http://localhost/trombone?corpus=austen&tool=corpus.CorpusTerms&limit=1&withDistributions=true&noCache=1")
     if [ $HTTP_STATUS -ne 200 ]; then
         pkill java
