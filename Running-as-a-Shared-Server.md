@@ -72,7 +72,7 @@ We will create a script called `checkHealth.sh` in our home directory (`/home/ub
         /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java -Dfile.encoding=UTF-8 -Xmx2048m -classpath /home/ubuntu/VoyantServer2_2/VoyantServer.jar org.aw20.jettydesktop.rte.JettyRunTime 80 /home/ubuntu/VoyantServer2_2/_app 34000 & > /dev/null 2>&1
         today=`date '+%Y_%m_%d__%H_%M_%S'`
         echo "VoyantServer restarted "+$today >> /home/ubuntu/restarts.txt
-fi
+    fi
 
 We want to make this script executable:
 
@@ -94,7 +94,7 @@ Now we want to call this every minute by editing the crontab:
 
 And pasting in this line which says run this as root every minute:
 
-* * * * * root /home/ubuntu/checkHealth.sh
+    * * * * * root /home/ubuntu/checkHealth.sh
 
 That's it! If you want to test if it worked, just stop your server
 
