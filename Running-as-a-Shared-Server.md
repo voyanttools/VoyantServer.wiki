@@ -55,8 +55,53 @@ For Ubuntu 14, you may need to do this:
 
 We launch this using sudo (because it's using the restricted port 80) and we detach the process from the current console.
 
-More details below.
-  
+## A Slightly More Robust Variant
+
+VoyantServer is fairly robust but it can crack under pressure, especially with multiple concurrent users (like in a workshop or class). One possible solution is to have a cron job that checks the health of the server every minute and restarts the server if need be. The instructions below assumes that the main username is "ubuntu" (with sudo privileges), but of course things can be tweaked as needed depending on your setup.
+
+### Create a Health Check
+
+We will create a script called `checkHealth.sh` in our home directory (`/home/ubuntu`), the location doesn't matter, but we'll need the exact directory name later when we add a cron job. Note that there are a few assumptions about server port (80), corpus available (austen), location of the VoyantServer (/home/ubuntu/VoyantServer2_2), etc.
+
+    #!/bin/sh
+    # we will make a call to the local server (assuming port 80 and the built-in austen corpus)
+    HTTP_STATUS=$(curl -m 1 -s -o /dev/null -w "%{http_code}" "http://localhost/trombone?corpus=austen&tool=corpus.CorpusTerms&limit=1&withDistributions=true&noCache=1")
+    if [ $HTTP_STATUS -ne 200 ]; then
+        pkill java
+        # note the full location of java and the location of the server app (may need to be changed)
+        /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java -Dfile.encoding=UTF-8 -Xmx2048m -classpath /home/ubuntu/VoyantServer2_2/VoyantServer.jar org.aw20.jettydesktop.rte.JettyRunTime 80 /home/ubuntu/VoyantServer2_2/_app 34000 & > /dev/null 2>&1
+        today=`date '+%Y_%m_%d__%H_%M_%S'`
+        echo "VoyantServer restarted "+$today >> /home/ubuntu/restarts.txt
+fi
+
+We want to make this script executable:
+
+    chmod 755 checkHealth.sh
+
+Above we're calling the full command for VoyantServer, we're not using `VoyantServer.jar`. You can determine the full command your configuration is using by launching the server as per the first set of instructions:
+
+    sudo java -jar VoyantServer.jar --headless=true &
+
+And then looking at the full command that was launched:
+
+    ps aux | grep java
+
+### Creating a Cron Task
+
+Now we want to call this every minute by editing the crontab:
+
+    sudo nano /etc/crontab
+
+And pasting in this line which says run this as root every minute:
+
+* * * * * root /home/ubuntu/checkHealth.sh
+
+That's it! If you want to test if it worked, just stop your server
+
+    sudo pkill java
+
+And wait a minute to see if it restarted (you can try the web browser or look in /home/ubuntu/restarts.txt).
+
 ## Starting VoyantServer from the UI Console
 
 ## Starting VoyantServer from the command line
