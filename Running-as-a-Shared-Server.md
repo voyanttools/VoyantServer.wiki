@@ -70,7 +70,9 @@ We will create a script called `checkHealth.sh` in our home directory (`/home/ub
     if [ $HTTP_STATUS -ne 200 ]; then
         pkill java
         # note the full location of java and the location of the server app (may need to be changed)
-        /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java -Dfile.encoding=UTF-8 -Xmx2048m -classpath /home/ubuntu/VoyantServer2_2/VoyantServer.jar org.aw20.jettydesktop.rte.JettyRunTime 80 /home/ubuntu/VoyantServer2_2/_app 34000 & > /dev/null 2>&1
+        /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java -Dfile.encoding=UTF-8 -Xmx2048m -classpath /home/ubuntu/VoyantServer2_2/VoyantServer.jar org.aw20.jettydesktop.rte.JettyRunTime 80 /home/ubuntu/VoyantServer2_2/_app 34000 > /dev/null 2>&1 &
+        # here's a variant that logs to a file:
+        # /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java -Dfile.encoding=UTF-8 -Xmx2048m -classpath /home/ubuntu/VoyantServer2_2/VoyantServer.jar org.aw20.jettydesktop.rte.JettyRunTime 80 /home/ubuntu/VoyantServer2_2/_app 34000 >> /home/ubuntu/VoyantServer2_2/logs.txt 2>&1 & 
         today=`date '+%Y_%m_%d__%H_%M_%S'`
         echo "VoyantServer restarted "+$today >> /home/ubuntu/restarts.txt
     fi
