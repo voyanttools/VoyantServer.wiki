@@ -1,6 +1,6 @@
 N.B. This functionality is experimental and may change.
 
-Voyant allows users to open an existing corpus or to [create their own corpus](https://voyant-tools.org/docs/#!/guide/corpuscreator) but pasting in texts, URLs or by uploading documents. All of the corpus creation mechanisms require network transfers, which can significantly slow down the process.
+Voyant allows users to open an existing corpus or to [create their own corpus](https://voyant-tools.org/docs/#!/guide/corpuscreator) by pasting in texts, URLs or by uploading documents. All of the corpus creation mechanisms require network transfers, which can significantly slow down the process.
 
 VoyantServer allows you to provide a local source for documents, following a specific pattern. This is especially useful when you're integrating Voyant with an existing collection (it could be a subset of Gutenberg, for instance).
 
@@ -40,3 +40,5 @@ Note also that with both URL formats it's possible to provide multiple `input` v
     localSource=gutenberg
     input=http://examples.com/texts/gutenberg/19th/persuasion.txt
     input=http://examples.com/texts/gutenberg/19th/emma.txt
+
+This functionality is not currently available in the production release but should be available with the next release.
