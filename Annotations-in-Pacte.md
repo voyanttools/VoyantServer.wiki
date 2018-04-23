@@ -66,6 +66,8 @@ In this case you need to select the words, which should automatically cause a di
 * `CorrectedGeonameLink` (if you can find a value in geonames.com)
 * `Notes` if there's any to note
 
-Then save the annotation and continue. If you incorrectly selected something, you can double-click on the annotation bubble and then use the delete button. Again, you only need to annotate a surface form the first time, not every time.
+Then save the annotation and continue. If you incorrectly selected something, you can double-click on the annotation bubble and then use the delete button. Please note: only delete annotations that you've inadvertently created, we cannot easily recover a system-generated annotation if you remove it.
 
-Once you're done a document, you can scroll to the top of the page and select "Next Document".
+Again, you only need to annotate a surface form the first time, not every time.
+
+Once you've completed a document, you can scroll to the top of the page and select "Conclude document" to keep track of which document you finished. It will switch automatically to the next document. Also the next time you login and work on your task, it will skip all the completed documents and display the next one to work on. 
