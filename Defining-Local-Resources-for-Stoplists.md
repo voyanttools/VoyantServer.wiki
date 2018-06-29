@@ -1,4 +1,4 @@
-N.B. This functionality is experimental and may change.
+N.B. This functionality is experimental and may change. This is available since VoyantServer 2.4 M8.
 
 Some content providers run an instance of Voyant that's tailored to a given collection, with pre-existing corpora or [local sources](Using-Local-Source-Content). In some cases content providers might want to provide custom-built stopword lists that override the built-in lists distributed with Voyant. VoyantServer allows you to provide a local source for resources like keywords, following a specific pattern.
 
