@@ -31,13 +31,19 @@ If you make changes, remember to save the file, and restart the server (by quitt
 
 For VoyantServer Desktop, these are the most relevant settings:
 
+### Port
+
 `port = 8888`
 
 If you already have something running on that port, you can specify a different one, such as 8889
 
+### Memory
+
 `memory = 1024`
 
 This is the RAM in MB (it has to be expressed in MB). If you see an `java.lang.OutOfMemoryError` when you launch VoyantServer, you might want to try lowering this to 512 or even 256. If you're working with very large corpora, you may want to increase this to 2048, 4096 or more (depending on the resources of your machine).
+
+### Host
 
 `# host = 127.0.0.1`
 
