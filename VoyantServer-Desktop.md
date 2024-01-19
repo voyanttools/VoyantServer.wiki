@@ -1,6 +1,10 @@
 VoyantServer can be run as a local, desktop application for personal use. If you're interested in providing an instance available to others, look at the [VoyantServer Server instructions](VoyantServer-Server).
 
-The first step is to [download the latest version](https://github.com/sgsinclair/VoyantServer/releases/latest). The next step will depend a bit on your operating system, such as [Mac OS X](#mac-os-x), [Windows](#windows) or [Linux](#linux).
+If you don't have Java you'll need to download and install it. VoyantServer requires Java 11, which is available from [here](https://jdk.java.net/archive/). Search for `11.0.2`.
+
+Once Java is installed, the next step is to [download the latest version of VoyantServer](https://github.com/voyanttools/VoyantServer/releases/latest).
+
+The next step will depend a bit on your operating system, such as [Mac OS X](#mac-os-x), [Windows](#windows) or [Linux](#linux).
 
 ## Mac OS X
 
@@ -11,11 +15,11 @@ Mac OS X now has a security mechanism that forces you to confirm that you want t
 <img alt="Right-Click to Open Menu" src="https://raw.githubusercontent.com/sgsinclair/VoyantServer/master/wiki/mac-open-file-menu.png" width="500" />
 <img alt="Right-Click to Open Menu" src="https://raw.githubusercontent.com/sgsinclair/VoyantServer/master/wiki/mac-open-file-button.png" width="500" />
 
-If you see a warning or error dialog about Java, you may need to download a version of Java (8+) and then try again.
+If you see a warning or error dialog about Java, you may need to download a different version of Java (11) and then try again.
 
 ## Windows
 
-Rather than simply double-clicking on the downloaded .zip file (which sometimes creates only a virtual view of the contents), it's best to right-click on the file and extract it to a folder of your choice. Then go to the extracted folder and double-click on `VoyantServer.jar` to launch VoyantServer. If you see a warning or error dialog about Java, you may need to download a version of Java (8+) and then try again.
+Rather than simply double-clicking on the downloaded .zip file (which sometimes creates only a virtual view of the contents), it's best to right-click on the file and extract it to a folder of your choice. Then go to the extracted folder and double-click on `VoyantServer.jar` to launch VoyantServer. If you see a warning or error dialog about Java, you may need to download a different version of Java (11) and then try again.
 
 ## Linux
 
